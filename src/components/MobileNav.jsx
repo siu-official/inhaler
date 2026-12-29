@@ -1,11 +1,20 @@
 import { useEffect, useState } from 'react'
+<<<<<<< HEAD
 import { m } from 'framer-motion'
 import { Home, Store } from 'lucide-react'
+=======
+import { motion } from 'framer-motion'
+import { Clock3, Home, Leaf, Sparkles, Store } from 'lucide-react'
+>>>>>>> bf5a5a1d1262c331567778619f317beb6613b9e3
 import { MOBILE_NAV } from '../config/site'
 import { scrollToId } from '../lib/scroll'
 import { useCart } from '../store/cart'
 
+<<<<<<< HEAD
 const ICONS = { Home, Store }
+=======
+const ICONS = { Home, Sparkles, Clock3, Leaf, Store }
+>>>>>>> bf5a5a1d1262c331567778619f317beb6613b9e3
 
 // Minimal frosted-glass tab bar for phones and tablets.
 export default function MobileNav() {
@@ -16,7 +25,11 @@ export default function MobileNav() {
   useEffect(() => {
     const pick = () => {
       const mid = window.innerHeight * 0.45
+<<<<<<< HEAD
       let cur = ''
+=======
+      let cur = 'home'
+>>>>>>> bf5a5a1d1262c331567778619f317beb6613b9e3
       for (const n of MOBILE_NAV) {
         let el = document.getElementById(n.id)
         if (!el) continue
@@ -50,7 +63,11 @@ export default function MobileNav() {
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       <ul
+<<<<<<< HEAD
         className={`mx-auto flex max-w-[12.5rem] items-stretch justify-between rounded-[18px] border px-1 backdrop-blur-xl backdrop-saturate-150 transition-colors duration-500 ${
+=======
+        className={`mx-auto flex max-w-sm items-stretch justify-between rounded-[18px] border px-1 backdrop-blur-xl backdrop-saturate-150 transition-colors duration-500 ${
+>>>>>>> bf5a5a1d1262c331567778619f317beb6613b9e3
           dark ? 'border-white/12 bg-[#17231C]/55 shadow-[0_12px_30px_-14px_rgba(0,0,0,0.6)]' : 'border-[#17231C]/8 bg-[#F5F3EB]/65 shadow-[0_12px_30px_-16px_rgba(23,35,28,0.35)]'
         }`}
       >
@@ -60,7 +77,11 @@ export default function MobileNav() {
           const base = dark ? (on ? 'text-ivory' : 'text-ivory/45') : on ? 'text-charcoal' : 'text-charcoal/40'
           return (
             <li key={n.id} className="relative flex-1">
+<<<<<<< HEAD
               {on && <m.span layoutId="mnav-ind" className={`absolute left-1/2 top-0 h-[2px] w-5 -translate-x-1/2 rounded-full ${dark ? 'bg-ivory' : 'bg-forest'}`} transition={{ type: 'spring', stiffness: 420, damping: 36 }} />}
+=======
+              {on && <motion.span layoutId="mnav-ind" className={`absolute left-1/2 top-0 h-[2px] w-5 -translate-x-1/2 rounded-full ${dark ? 'bg-ivory' : 'bg-forest'}`} transition={{ type: 'spring', stiffness: 420, damping: 36 }} />}
+>>>>>>> bf5a5a1d1262c331567778619f317beb6613b9e3
               <a
                 href={`#${n.id}`}
                 onClick={(e) => {
