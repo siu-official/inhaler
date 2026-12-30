@@ -1,16 +1,8 @@
-<<<<<<< HEAD
 import { useCallback, useEffect, useMemo, useReducer, useState } from 'react'
 import { CartCtx } from './useCart'
 import { PRODUCTS } from '../config/site'
 
 const KEY = 'inhale.cart.v2'
-=======
-import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useState } from 'react'
-import { PRODUCTS } from '../config/site'
-
-const KEY = 'inhale.cart.v2'
-const CartCtx = createContext(null)
->>>>>>> 96e8b31a3527d9564e553b4b5114b649fdf01a3c
 
 const load = () => {
   try {
@@ -78,7 +70,3 @@ export function CartProvider({ children }) {
   return <CartCtx.Provider value={value}>{children}</CartCtx.Provider>
 }
 
-<<<<<<< HEAD
-=======
-export const useCart = () => useContext(CartCtx)
->>>>>>> 96e8b31a3527d9564e553b4b5114b649fdf01a3c
