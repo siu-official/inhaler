@@ -1,7 +1,17 @@
 import { useEffect, useState } from 'react'
+<<<<<<< HEAD
 import { AnimatePresence, m } from 'framer-motion'
 import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react'
 import { useCart } from '../store/useCart'
+=======
+<<<<<<< HEAD
+import { AnimatePresence, m } from 'framer-motion'
+=======
+import { AnimatePresence, motion } from 'framer-motion'
+>>>>>>> bf5a5a1d1262c331567778619f317beb6613b9e3
+import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react'
+import { useCart } from '../store/cart'
+>>>>>>> 96e8b31a3527d9564e553b4b5114b649fdf01a3c
 import { CHECKOUT_URL, RAZORPAY, BRAND, formatPrice } from '../config/site'
 import { lockScroll, scrollToId } from '../lib/scroll'
 
@@ -12,6 +22,7 @@ export default function CartDrawer() {
 
   useEffect(() => {
     lockScroll(open)
+<<<<<<< HEAD
     const esc = (e) => e.key === 'Escape' && setOpen(false)
     window.addEventListener('keydown', esc)
     return () => {
@@ -19,6 +30,12 @@ export default function CartDrawer() {
       // closing the bag clears any setup/error note (a "paid" note stays)
       if (open) setNote((n) => (n === 'paid' ? n : false))
     }
+=======
+    if (!open) setNote((n) => (n === 'paid' ? n : false))
+    const esc = (e) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', esc)
+    return () => window.removeEventListener('keydown', esc)
+>>>>>>> 96e8b31a3527d9564e553b4b5114b649fdf01a3c
   }, [open, setOpen])
 
   const checkout = async () => {
@@ -62,7 +79,15 @@ export default function CartDrawer() {
     <AnimatePresence>
       {open && (
         <>
+<<<<<<< HEAD
           <m.div
+=======
+<<<<<<< HEAD
+          <m.div
+=======
+          <motion.div
+>>>>>>> bf5a5a1d1262c331567778619f317beb6613b9e3
+>>>>>>> 96e8b31a3527d9564e553b4b5114b649fdf01a3c
             key="scrim"
             className="fixed inset-0 z-[80] bg-ink/30 backdrop-blur-[3px]"
             initial={{ opacity: 0 }}
@@ -70,7 +95,15 @@ export default function CartDrawer() {
             exit={{ opacity: 0 }}
             onClick={() => setOpen(false)}
           />
+<<<<<<< HEAD
           <m.aside
+=======
+<<<<<<< HEAD
+          <m.aside
+=======
+          <motion.aside
+>>>>>>> bf5a5a1d1262c331567778619f317beb6613b9e3
+>>>>>>> 96e8b31a3527d9564e553b4b5114b649fdf01a3c
             key="drawer"
             role="dialog"
             aria-modal="true"
@@ -120,9 +153,21 @@ export default function CartDrawer() {
                 <ul className="divide-y divide-forest/10">
                   <AnimatePresence initial={false}>
                     {lines.map((l) => (
+<<<<<<< HEAD
                       <m.li key={l.id} layout initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 60 }} transition={{ type: 'spring', stiffness: 260, damping: 26 }} className="flex gap-4 py-5">
                         <div className="relative grid h-28 w-24 shrink-0 place-items-center rounded-2xl bg-mint">
                           <m.img initial={{ scale: 0.4, rotate: -20, y: 20 }} animate={{ scale: 1, rotate: 0, y: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.1 }} src={l.product.image} alt="" className="h-24 w-auto object-contain" />
+=======
+<<<<<<< HEAD
+                      <m.li key={l.id} layout initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 60 }} transition={{ type: 'spring', stiffness: 260, damping: 26 }} className="flex gap-4 py-5">
+                        <div className="relative grid h-28 w-24 shrink-0 place-items-center rounded-2xl bg-mint">
+                          <m.img initial={{ scale: 0.4, rotate: -20, y: 20 }} animate={{ scale: 1, rotate: 0, y: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.1 }} src={l.product.image} alt="" className="h-24 w-auto object-contain" />
+=======
+                      <motion.li key={l.id} layout initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 60 }} transition={{ type: 'spring', stiffness: 260, damping: 26 }} className="flex gap-4 py-5">
+                        <div className="relative grid h-28 w-24 shrink-0 place-items-center rounded-2xl bg-mint">
+                          <motion.img initial={{ scale: 0.4, rotate: -20, y: 20 }} animate={{ scale: 1, rotate: 0, y: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.1 }} src={l.product.image} alt="" className="h-24 w-auto object-contain" />
+>>>>>>> bf5a5a1d1262c331567778619f317beb6613b9e3
+>>>>>>> 96e8b31a3527d9564e553b4b5114b649fdf01a3c
                           {l.product.jars > 1 && <span className="absolute right-1.5 top-1.5 rounded-full bg-forest px-2 py-0.5 text-[0.65rem] font-bold text-ivory">×{l.product.jars}</span>}
                         </div>
                         <div className="flex flex-1 flex-col">
@@ -141,7 +186,15 @@ export default function CartDrawer() {
                             <p className="font-semibold text-forest">{formatPrice(l.subtotal)}</p>
                           </div>
                         </div>
+<<<<<<< HEAD
                       </m.li>
+=======
+<<<<<<< HEAD
+                      </m.li>
+=======
+                      </motion.li>
+>>>>>>> bf5a5a1d1262c331567778619f317beb6613b9e3
+>>>>>>> 96e8b31a3527d9564e553b4b5114b649fdf01a3c
                     ))}
                   </AnimatePresence>
                 </ul>
@@ -166,7 +219,15 @@ export default function CartDrawer() {
                 <Note note={note} />
               </div>
             )}
+<<<<<<< HEAD
           </m.aside>
+=======
+<<<<<<< HEAD
+          </m.aside>
+=======
+          </motion.aside>
+>>>>>>> bf5a5a1d1262c331567778619f317beb6613b9e3
+>>>>>>> 96e8b31a3527d9564e553b4b5114b649fdf01a3c
         </>
       )}
     </AnimatePresence>
@@ -213,9 +274,21 @@ function Note({ note }) {
   return (
     <AnimatePresence>
       {text && (
+<<<<<<< HEAD
         <m.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-3 rounded-xl bg-mint px-4 py-3 text-center text-xs text-forest" role="status">
           {text}
         </m.p>
+=======
+<<<<<<< HEAD
+        <m.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-3 rounded-xl bg-mint px-4 py-3 text-center text-xs text-forest" role="status">
+          {text}
+        </m.p>
+=======
+        <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-3 rounded-xl bg-mint px-4 py-3 text-center text-xs text-forest" role="status">
+          {text}
+        </motion.p>
+>>>>>>> bf5a5a1d1262c331567778619f317beb6613b9e3
+>>>>>>> 96e8b31a3527d9564e553b4b5114b649fdf01a3c
       )}
     </AnimatePresence>
   )

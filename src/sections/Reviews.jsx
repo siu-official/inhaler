@@ -2,7 +2,12 @@ import { Star, BadgeCheck } from 'lucide-react'
 import { PRODUCTS, REVIEWS } from '../config/site'
 import { GardenBackdrop, Ribbon } from '../components/Garden'
 import { SectionHead } from '../components/Section'
+<<<<<<< HEAD
 import AutoRail from '../components/AutoRail'
+=======
+import Swipe from '../components/Swipe'
+import { rd } from '../lib/reveal'
+>>>>>>> 96e8b31a3527d9564e553b4b5114b649fdf01a3c
 
 const SAMPLES = [0, 1, 2].map((i) => ({
   name: 'Customer name',
@@ -38,9 +43,15 @@ function Avatar({ r }) {
   return <span className={`grid h-full w-full place-items-center rounded-full text-xl font-extrabold ${r.sample ? 'bg-[#efeadb] text-[#a29a82]' : 'bg-[#1f5a24] text-[#f6e2a4]'}`}>{initials}</span>
 }
 
+<<<<<<< HEAD
 function Card({ r }) {
   return (
     <article className={`lift relative flex h-full items-start gap-4 rounded-[20px] border-2 bg-[#fbf7ec] p-5 shadow-[0_22px_44px_-26px_rgba(0,0,0,0.7)] ${r.sample ? 'border-dashed border-[#c9bd95]' : 'border-[#dcbf72]'}`}>
+=======
+function Card({ r, i }) {
+  return (
+    <article data-reveal style={rd(i, 110)} className={`lift relative flex h-full items-start gap-4 rounded-[20px] border-2 bg-[#fbf7ec] p-5 shadow-[0_22px_44px_-26px_rgba(0,0,0,0.7)] ${r.sample ? 'border-dashed border-[#c9bd95]' : 'border-[#dcbf72]'}`}>
+>>>>>>> 96e8b31a3527d9564e553b4b5114b649fdf01a3c
       {r.sample && <span className="absolute -top-2.5 left-5 rounded-full bg-[#7c7559] px-2.5 py-0.5 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-white">Sample — not a real review</span>}
       <div className="h-14 w-14 shrink-0 rounded-full bg-[#e6c46e] p-[3px]">
         <Avatar r={r} />
@@ -95,6 +106,7 @@ export default function Reviews() {
               </span>
             </div>
           </div>
+<<<<<<< HEAD
           <div data-reveal className="min-w-0">
             <AutoRail label="Customer reviews" item="w-[88%] sm:w-[62%] lg:w-auto" className="lg:mx-0 lg:flex-col lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0">
               {list.map((r, i) => (
@@ -102,6 +114,13 @@ export default function Reviews() {
               ))}
             </AutoRail>
           </div>
+=======
+          <Swipe label="Reviews" gridClass="md:grid-cols-1 md:gap-6" item="w-[85%]">
+            {list.map((r, i) => (
+              <Card key={r.key ?? r.name + i} r={r} i={i} />
+            ))}
+          </Swipe>
+>>>>>>> 96e8b31a3527d9564e553b4b5114b649fdf01a3c
         </div>
         <div data-reveal className="mt-8 flex justify-center lg:mt-12">
           <Ribbon>{REVIEWS.ribbon}</Ribbon>
