@@ -9,7 +9,7 @@ const COLS = [
     links: [
       ["Order now", "#/shop"],
       ["Packs & prices", "#/shop"],
-      ["How to use", "#how"],
+      ["How to use", "#home"],
       ["Bulk orders", "#/contact?bulk"],
       ["Become a distributor", "#/contact?bulk"],
     ],

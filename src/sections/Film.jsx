@@ -63,7 +63,7 @@ export default function Film() {
           className={`ing relative mx-auto w-full ${go ? 'ing-go' : ''}`}
           style={{ aspectRatio: `${W} / ${H}` }}
         >
-          <img src={base} alt="" loading="lazy" width={W} height={H} className="absolute inset-0 h-full w-full" />
+          <img src={base} alt="" loading="lazy" decoding="async" width={W} height={H} className="absolute inset-0 h-full w-full" />
 
           {/* soft rings rising from the jar */}
           <span className="ing-ring" style={{ left: pct(JAR.x, W), top: pct(JAR.y, H) }} />
@@ -73,6 +73,7 @@ export default function Film() {
             src={heading}
             alt=""
             loading="lazy"
+            decoding="async"
             className="ing-head absolute"
             style={{ left: pct(162, W), top: pct(114, H), width: pct(720, W) }}
           />
@@ -91,7 +92,7 @@ export default function Film() {
                 '--i': i,
               }}
             >
-              <img src={p.src} alt="" loading="lazy" className="ing-bob block w-full" style={{ animationDelay: `${-i * 0.7}s` }} />
+              <img src={p.src} alt="" loading="lazy" decoding="async" className="ing-bob block w-full" style={{ animationDelay: `${-i * 0.7}s` }} />
             </span>
           ))}
         </div>

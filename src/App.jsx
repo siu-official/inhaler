@@ -9,9 +9,6 @@ import CartDrawer from './components/CartDrawer'
 import MobileNav from './components/MobileNav'
 import Hero from './sections/Hero'
 import Ticker from './sections/Ticker'
-import Features from './sections/Features'
-import BeforeAfter from './sections/BeforeAfter'
-import HowTo from './sections/HowTo'
 import Film from './sections/Film'
 import Reviews from './sections/Reviews'
 import ShopCta from './sections/ShopCta'
@@ -36,9 +33,6 @@ function Home() {
     <main>
       <Hero />
       <Ticker />
-      <Features />
-      <BeforeAfter />
-      <HowTo />
       <Film />
       <Reviews />
       <ShopCta />
