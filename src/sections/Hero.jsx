@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import heroBg from '../assets/hero-bg.webp'
-import heroMobile from '../assets/hero-mobile.jpg'
 import heroLogo from '../assets/hero-logo.webp'
 import baAfter from '../assets/ba-after.webp'
 import baBefore from '../assets/ba-before.webp'
@@ -16,39 +15,78 @@ const SLIDE_LABELS = ['INHALE', 'Product', 'Feel the difference', 'How to use']
 const HOW_IMAGES = [how1, how2, how3]
 const AUTO_INTERVAL = 3500
 
+const MOBILE_BENEFITS = [
+  'Stuffy Nose Relief',
+  'Alertness & Less Fatigue',
+  'Relieves Dizziness & Nausea',
+  'Eases Tension & Mild Headaches',
+  '100% Herbal',
+]
+
 function HeroSlideOne({ onHowTo, onReady }) {
   return (
     <div className="relative h-full w-full shrink-0 overflow-hidden bg-[#173f1f]">
-      {/* Mobile poster */}
-      <button
-        type="button"
-        onClick={() => scrollToId('shop')}
-        aria-label="Try INHALE Now — Go to shop"
-        className="block w-full lg:hidden"
-      >
-        <img
-          src={heroMobile}
-          alt="INHALE Veda Herbal Inhaler — Your go-to inhaler, now with more herbal & botanicals, 100% Organic"
-          fetchPriority="high"
-          decoding="sync"
-          onLoad={onReady}
-          className="block w-full object-cover"
-        />
-      </button>
-
-      {/* Desktop campaign hero */}
-      <div className="hidden lg:block lg:absolute lg:inset-0">
+      {/* Background image (shared across mobile and desktop) */}
+      <div className="absolute inset-0">
         <img
           src={heroBg}
           alt="A woman enjoying the aroma of the INHALE Veda herbal inhaler in a sunlit garden"
           fetchPriority="high"
           decoding="sync"
           onLoad={onReady}
-          className="hero-bg absolute inset-0 h-full w-full object-cover object-[70%_50%]"
+          className="hero-bg absolute inset-0 h-full w-full object-cover object-[75%_25%] lg:object-[70%_50%]"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,34,17,0.78)_0%,rgba(10,34,17,0.45)_36%,rgba(10,34,17,0)_58%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,34,17,0.82)_0%,rgba(10,34,17,0.68)_50%,rgba(10,34,17,0.92)_100%)] lg:bg-[linear-gradient(90deg,rgba(10,34,17,0.78)_0%,rgba(10,34,17,0.45)_36%,rgba(10,34,17,0)_58%)]" />
       </div>
 
+      {/* Mobile hero */}
+      <div className="relative mx-auto flex flex-col items-center px-5 pb-14 pt-6 text-center lg:hidden">
+        <img src={heroLogo} alt="INHALE Veda Herbal Inhaler" width="320" height="276" className="w-[180px] sm:w-[210px]" />
+        <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#f3dc8f]/50 bg-[#14321c]/80 px-3 py-1 text-[0.68rem] font-extrabold uppercase tracking-[0.14em] text-[#f3dc8f]">
+          Inspired by Thai • More Than 5+ Botanicals Inside
+        </p>
+
+        <h1 className="mt-3 text-[1.9rem] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] sm:text-[2.3rem]">
+          {HERO.line1.split('\n').map((l) => (
+            <span key={l} className="block">
+              {l}
+            </span>
+          ))}
+        </h1>
+        <p className="mt-1 -rotate-2 font-[family-name:var(--font-script)] text-[2rem] leading-[1.15] text-[#F7D94C]">
+          100% Herbal
+        </p>
+
+        <div className="relative my-3 w-[11.5rem] sm:w-[13rem]">
+          <div className="absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(255,240,170,0.48),transparent_68%)]" />
+          <img
+            src={PRODUCTS[0].image}
+            alt="INHALE Veda Herbal Inhaler jar"
+            fetchPriority="high"
+            decoding="sync"
+            className="float relative z-10 mx-auto w-full drop-shadow-[0_22px_20px_rgba(0,0,0,0.5)]"
+          />
+        </div>
+
+        <div className="flex flex-wrap justify-center gap-1.5">
+          {MOBILE_BENEFITS.map((b) => (
+            <span key={b} className="rounded-full border border-[#d9bb6e]/55 bg-[#173f1f]/85 px-2.5 py-1 text-[0.66rem] font-bold text-[#f3dc8f]">
+              {b}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-4 grid w-full max-w-xs grid-cols-2 gap-2.5">
+          <button onClick={() => scrollToId('shop')} className="btn h-12 bg-white px-4 text-sm font-bold text-[#1d4a22] hover:bg-[#F5F3EB]">
+            {HERO.cta} <ArrowRight className="h-4 w-4" />
+          </button>
+          <button onClick={onHowTo} className="btn h-12 border-2 border-white/80 px-4 text-sm font-bold text-white hover:bg-white/10">
+            How to use
+          </button>
+        </div>
+      </div>
+
+      {/* Desktop campaign hero */}
       <div className="relative mx-auto hidden max-w-[1240px] px-8 pb-16 lg:flex lg:min-h-[calc(100svh-4.5rem)] lg:items-center">
         <div className="hero-in max-w-[34rem]">
           <img src={heroLogo} alt="INHALE Veda Herbal Inhaler" width="320" height="276" className="mb-5 w-[min(230px,24svh)]" />

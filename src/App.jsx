@@ -11,6 +11,7 @@ import Hero from './sections/Hero'
 import Ticker from './sections/Ticker'
 import Film from './sections/Film'
 import Reviews from './sections/Reviews'
+import Shop from './sections/Shop'
 import ShopCta from './sections/ShopCta'
 import Footer from './sections/Footer'
 
@@ -35,6 +36,7 @@ function Home() {
       <Ticker />
       <Film />
       <Reviews />
+      <Shop />
       <ShopCta />
     </main>
   )

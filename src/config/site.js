@@ -1,4 +1,4 @@
-import inhalerImg from '../assets/inhaler.webp'
+import inhalerImg from '../assets/inhaler.png'
 
 // ─────────────────────────────────────────────────────────────
 // SITE CONFIGURATION
