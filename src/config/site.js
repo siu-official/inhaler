@@ -166,6 +166,9 @@ export const MENU = [
 // Extra pages (hash routes, e.g. #/about)
 export const PAGES = {
   shop: 'Shop', about: 'About Us', contact: 'Contact Us',
+  login: 'Account Login',
+  dashboard: 'My Dashboard',
+  admin: 'Admin Dashboard',
   privacy: 'Privacy Policy',
   shipping: 'Shipping & Delivery Policy',
   returns: 'Returns, Refunds & Cancellation',

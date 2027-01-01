@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Mail, MessageCircle } from 'lucide-react'
 import { CONTACT } from '../config/site'
+import { useAuth } from '../store/useAuth'
 
 // No server is connected yet, so the form hands the filled-in message to the
 // visitor's email app or WhatsApp, addressed to the brand. Nothing is faked.
 export default function EnquiryForm({ fields, subject, submitLabel = 'Send message' }) {
+  const { addEnquiry } = useAuth()
   const [v, setV] = useState({})
   const [err, setErr] = useState('')
   const set = (k) => (e) => setV((s) => ({ ...s, [k]: e.target.value }))
@@ -23,10 +25,24 @@ export default function EnquiryForm({ fields, subject, submitLabel = 'Send messa
     e.preventDefault()
     if (!check()) return
     const subj = v.subject ? `${subject}: ${v.subject}` : subject
+    addEnquiry({
+      name: v.name,
+      email: v.email,
+      type: v.type || subject,
+      subject: subj,
+      message: v.message || body(),
+    })
     window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body())}`
   }
   const viaWhatsApp = () => {
     if (!check()) return
+    addEnquiry({
+      name: v.name,
+      email: v.email,
+      type: v.type || subject,
+      subject: v.subject ? `${subject}: ${v.subject}` : subject,
+      message: v.message || body(),
+    })
     window.open(`https://wa.me/${CONTACT.phoneRaw}?text=${encodeURIComponent(`${subject}\n${body()}`)}`, '_blank', 'noopener')
   }
 

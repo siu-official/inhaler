@@ -13,7 +13,7 @@ import { scrollToId } from '../lib/scroll'
 
 const SLIDE_LABELS = ['INHALE', 'Product', 'Feel the difference', 'How to use']
 const HOW_IMAGES = [how1, how2, how3]
-const AUTO_INTERVAL = 3500
+const AUTO_INTERVAL = 6500
 
 const MOBILE_BENEFITS = [
   'Stuffy Nose Relief',
@@ -40,24 +40,24 @@ function HeroSlideOne({ onHowTo, onReady }) {
       </div>
 
       {/* Mobile hero */}
-      <div className="relative mx-auto flex flex-col items-center px-5 pb-14 pt-6 text-center lg:hidden">
-        <img src={heroLogo} alt="INHALE Veda Herbal Inhaler" width="320" height="276" className="w-[180px] sm:w-[210px]" />
-        <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#f3dc8f]/50 bg-[#14321c]/80 px-3 py-1 text-[0.68rem] font-extrabold uppercase tracking-[0.14em] text-[#f3dc8f]">
+      <div className="relative mx-auto flex flex-col items-center px-4 pb-10 pt-3 text-center lg:hidden">
+        <img src={heroLogo} alt="INHALE Veda Herbal Inhaler" width="320" height="276" className="w-[115px] sm:w-[145px]" />
+        <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-[#f3dc8f]/50 bg-[#14321c]/80 px-2.5 py-0.5 text-[0.6rem] font-extrabold uppercase tracking-[0.12em] text-[#f3dc8f]">
           Inspired by Thai • More Than 5+ Botanicals Inside
         </p>
 
-        <h1 className="mt-3 text-[1.9rem] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] sm:text-[2.3rem]">
+        <h1 className="mt-2 text-[1.45rem] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] sm:text-[1.75rem]">
           {HERO.line1.split('\n').map((l) => (
             <span key={l} className="block">
               {l}
             </span>
           ))}
         </h1>
-        <p className="mt-1 -rotate-2 font-[family-name:var(--font-script)] text-[2rem] leading-[1.15] text-[#F7D94C]">
+        <p className="mt-0.5 -rotate-2 font-[family-name:var(--font-script)] text-[1.45rem] leading-[1.1] text-[#F7D94C]">
           100% Herbal
         </p>
 
-        <div className="relative my-3 w-[11.5rem] sm:w-[13rem]">
+        <div className="relative my-1.5 w-[7.5rem] sm:w-[9rem]">
           <div className="absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(255,240,170,0.48),transparent_68%)]" />
           <img
             src={PRODUCTS[0].image}
@@ -68,19 +68,19 @@ function HeroSlideOne({ onHowTo, onReady }) {
           />
         </div>
 
-        <div className="flex flex-wrap justify-center gap-1.5">
+        <div className="flex flex-wrap justify-center gap-1">
           {MOBILE_BENEFITS.map((b) => (
-            <span key={b} className="rounded-full border border-[#d9bb6e]/55 bg-[#173f1f]/85 px-2.5 py-1 text-[0.66rem] font-bold text-[#f3dc8f]">
+            <span key={b} className="rounded-full border border-[#d9bb6e]/55 bg-[#173f1f]/85 px-2 py-0.5 text-[0.6rem] font-bold text-[#f3dc8f]">
               {b}
             </span>
           ))}
         </div>
 
-        <div className="mt-4 grid w-full max-w-xs grid-cols-2 gap-2.5">
-          <button onClick={() => scrollToId('shop')} className="btn h-12 bg-white px-4 text-sm font-bold text-[#1d4a22] hover:bg-[#F5F3EB]">
-            {HERO.cta} <ArrowRight className="h-4 w-4" />
+        <div className="mt-3 grid w-full max-w-xs grid-cols-2 gap-2">
+          <button onClick={() => scrollToId('shop')} className="btn h-10 bg-white px-3 text-xs font-bold text-[#1d4a22] hover:bg-[#F5F3EB] sm:text-sm">
+            {HERO.cta} <ArrowRight className="h-3.5 w-3.5" />
           </button>
-          <button onClick={onHowTo} className="btn h-12 border-2 border-white/80 px-4 text-sm font-bold text-white hover:bg-white/10">
+          <button onClick={onHowTo} className="btn h-10 border-2 border-white/80 px-3 text-xs font-bold text-white hover:bg-white/10 sm:text-sm">
             How to use
           </button>
         </div>
@@ -118,32 +118,32 @@ function ProductSlide() {
   return (
     <div className="relative h-full w-full shrink-0 overflow-hidden bg-[#2b5a22]">
       <GardenBackdrop focus="0% 50%" />
-      <div className="relative mx-auto grid h-full max-w-[1240px] items-center gap-6 px-5 pb-16 pt-6 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-2 lg:gap-12 lg:px-8 lg:pb-16 lg:pt-0">
+      <div className="relative mx-auto grid h-full max-w-[1240px] items-center gap-3 px-4 pb-10 pt-3 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-2 lg:gap-12 lg:px-8 lg:pb-16 lg:pt-0">
         <div className="order-2 max-w-[34rem] lg:order-1">
-          <p className="text-xs font-extrabold uppercase tracking-[0.26em] text-[#f3dc8f]">The product</p>
-          <h2 className="mt-2 text-[clamp(2rem,6vw,4rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.02em]">
+          <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.26em] text-[#f3dc8f] lg:text-xs">The product</p>
+          <h2 className="mt-1 text-[clamp(1.45rem,5vw,4rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.02em] lg:mt-2">
             {FEATURES.title}
           </h2>
-          <p className="mt-3 text-base font-medium text-white/90 sm:text-lg">{FEATURES.subtitle}</p>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <p className="mt-1.5 text-xs font-medium text-white/90 sm:text-sm lg:mt-3 lg:text-lg">{FEATURES.subtitle}</p>
+          <div className="mt-2.5 flex flex-wrap gap-1.5 lg:mt-4 lg:gap-2">
             {FEATURES.items.map((item) => (
-              <span key={item.key} className="rounded-full border border-[#d9bb6e]/60 bg-[#173f1f]/75 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.06em] text-[#f3dc8f]">
+              <span key={item.key} className="rounded-full border border-[#d9bb6e]/60 bg-[#173f1f]/75 px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-[0.06em] text-[#f3dc8f] lg:px-3.5 lg:py-1.5 lg:text-xs">
                 {item.title.replace('\n', ' ')}
               </span>
             ))}
           </div>
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
-            <button onClick={() => scrollToId('shop')} className="btn h-13 bg-white px-6 text-base font-bold text-[#1d4a22] hover:bg-[#F5F3EB] lg:h-14 lg:px-8 lg:text-[1.05rem]">
-              {HERO.cta} <ArrowRight className="h-5 w-5" />
+          <div className="mt-3.5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:mt-6 lg:gap-3">
+            <button onClick={() => scrollToId('shop')} className="btn h-10 bg-white px-4 text-xs font-bold text-[#1d4a22] hover:bg-[#F5F3EB] sm:text-sm lg:h-14 lg:px-8 lg:text-[1.05rem]">
+              {HERO.cta} <ArrowRight className="h-4 w-4 lg:h-5 lg:w-5" />
             </button>
-            <button onClick={() => scrollToId('film')} className="btn h-13 border-2 border-white/80 px-6 text-base font-bold text-white hover:bg-white/10 lg:h-14 lg:px-7 lg:text-[1.05rem]">
+            <button onClick={() => scrollToId('film')} className="btn h-10 border-2 border-white/80 px-4 text-xs font-bold text-white hover:bg-white/10 sm:text-sm lg:h-14 lg:px-7 lg:text-[1.05rem]">
               Ingredients
             </button>
           </div>
         </div>
 
         <div className="order-1 flex flex-col items-center justify-center lg:order-2">
-          <div className="relative mx-auto w-[min(56vw,14rem)] sm:w-[17rem] lg:w-[22rem]">
+          <div className="relative mx-auto w-[min(50vw,12.5rem)] sm:w-[14rem] lg:w-[22rem]">
             <div className="absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(255,240,170,0.42),transparent_65%)]" />
             <img
               src={PRODUCTS[0].image}
@@ -165,35 +165,35 @@ function ProductSlide() {
 function FeelDifferenceSlide() {
   return (
     <div className="relative h-full w-full shrink-0 overflow-hidden bg-[#173f1f]">
-      <div className="relative h-[46svh] min-h-[260px] overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
+      <div className="relative aspect-[4/3] w-full max-h-[260px] overflow-hidden lg:aspect-auto lg:max-h-none lg:absolute lg:inset-0 lg:h-auto">
         <img
           src={baAfter}
           alt="Woman smiling as she breathes in the INHALE aroma"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-[42%_22%] lg:object-[62%_25%]"
+          className="absolute inset-0 h-full w-full object-cover object-[42%_18%] lg:object-[62%_25%]"
         />
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-[#173f1f] lg:hidden" />
         <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(10,34,17,0.84)_0%,rgba(10,34,17,0.55)_42%,rgba(10,34,17,0.12)_72%)] lg:block" />
       </div>
 
-      <div className="relative mx-auto grid h-full max-w-[1240px] items-center gap-6 px-5 pb-16 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:pb-16">
-        <div className="-mt-8 max-w-[34rem] lg:mt-0">
-          <p className="text-xs font-extrabold uppercase tracking-[0.26em] text-[#f3dc8f]">Feel the difference</p>
-          <h2 className="mt-2 text-[clamp(2rem,6vw,4rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.02em]">
+      <div className="relative mx-auto grid max-w-[1240px] items-center gap-3 px-4 pb-10 lg:h-full lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1.15fr_0.85fr] lg:gap-6 lg:px-8 lg:pb-16">
+        <div className="-mt-6 max-w-[34rem] lg:mt-0">
+          <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.26em] text-[#f3dc8f] lg:text-xs">Feel the difference</p>
+          <h2 className="mt-1 text-[clamp(1.45rem,5vw,4rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.02em] lg:mt-2">
             Before &amp; with INHALE
           </h2>
-          <p className="mt-3 text-base font-medium text-white/90 sm:text-lg">{BEFORE_AFTER.ribbon}</p>
-          <ul className="mt-4 space-y-2">
+          <p className="mt-1.5 text-xs font-medium text-white/90 sm:text-sm lg:mt-3 lg:text-lg">{BEFORE_AFTER.ribbon}</p>
+          <ul className="mt-2.5 grid grid-cols-2 gap-1.5 lg:mt-4 lg:block lg:space-y-2">
             {BEFORE_AFTER.after.items.map((item) => (
-              <li key={item.icon} className="inline-flex w-full items-center gap-2.5 rounded-xl bg-white/12 px-3.5 py-2 text-sm font-bold text-white backdrop-blur-sm sm:w-auto sm:mr-2">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-[#F7D94C]" />
+              <li key={item.icon} className="inline-flex w-full items-center gap-1.5 rounded-lg bg-white/12 px-2.5 py-1.5 text-[0.68rem] font-bold text-white backdrop-blur-sm lg:mr-2 lg:w-auto lg:gap-2.5 lg:rounded-xl lg:px-3.5 lg:py-2 lg:text-sm">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F7D94C] lg:h-2 lg:w-2" />
                 {item.title.replace('\n', ' ')}
               </li>
             ))}
           </ul>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <button onClick={() => scrollToId('shop')} className="btn h-13 bg-white px-6 text-base font-bold text-[#1d4a22] hover:bg-[#F5F3EB] lg:h-14 lg:px-8 lg:text-[1.05rem]">
-              {HERO.cta} <ArrowRight className="h-5 w-5" />
+          <div className="mt-3.5 flex flex-wrap gap-3 lg:mt-6">
+            <button onClick={() => scrollToId('shop')} className="btn h-10 bg-white px-5 text-xs font-bold text-[#1d4a22] hover:bg-[#F5F3EB] sm:text-sm lg:h-14 lg:px-8 lg:text-[1.05rem]">
+              {HERO.cta} <ArrowRight className="h-4 w-4 lg:h-5 lg:w-5" />
             </button>
           </div>
         </div>
@@ -219,42 +219,42 @@ function HowToSlide() {
   return (
     <div className="relative h-full w-full shrink-0 overflow-hidden bg-[#244d1f]">
       <GardenBackdrop focus="100% 50%" />
-      <div className="relative mx-auto grid h-full max-w-[1240px] items-center gap-6 px-5 pb-16 pt-6 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[0.95fr_1.05fr] lg:gap-10 lg:px-8 lg:pb-16 lg:pt-0">
+      <div className="relative mx-auto grid h-full max-w-[1240px] items-center gap-3 px-4 pb-10 pt-3 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[0.95fr_1.05fr] lg:gap-10 lg:px-8 lg:pb-16 lg:pt-0">
         <div className="max-w-[34rem]">
-          <p className="text-xs font-extrabold uppercase tracking-[0.26em] text-[#f3dc8f]">{HOWTO.title}</p>
-          <h2 className="mt-2 text-[clamp(2rem,6vw,3.8rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.02em]">
+          <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.26em] text-[#f3dc8f] lg:text-xs">{HOWTO.title}</p>
+          <h2 className="mt-1 text-[clamp(1.45rem,5vw,3.8rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.02em] lg:mt-2">
             {HOWTO.subtitle}
           </h2>
-          <ol className="mt-4 space-y-2.5">
+          <ol className="mt-2.5 space-y-1.5 lg:mt-4 lg:space-y-2.5">
             {HOWTO.steps.map((s, i) => (
-              <li key={s.title} className="flex items-start gap-3 rounded-2xl border border-white/15 bg-black/20 px-4 py-2.5 backdrop-blur-sm">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#f3dc8f] text-sm font-extrabold text-[#14501b]">{i + 1}</span>
+              <li key={s.title} className="flex items-start gap-2.5 rounded-xl border border-white/15 bg-black/20 px-3 py-1.5 backdrop-blur-sm lg:gap-3 lg:rounded-2xl lg:px-4 lg:py-2.5">
+                <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#f3dc8f] text-xs font-extrabold text-[#14501b] lg:h-7 lg:w-7 lg:text-sm">{i + 1}</span>
                 <div>
-                  <p className="text-sm font-extrabold uppercase tracking-[0.04em] text-white">{s.title}</p>
-                  <p className="text-xs leading-snug text-white/80 sm:text-sm">{s.copy}</p>
+                  <p className="text-xs font-extrabold uppercase tracking-[0.04em] text-white lg:text-sm">{s.title}</p>
+                  <p className="text-[0.68rem] leading-snug text-white/80 sm:text-xs lg:text-sm">{s.copy}</p>
                 </div>
               </li>
             ))}
           </ol>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <button onClick={() => scrollToId('shop')} className="btn h-13 bg-white px-6 text-base font-bold text-[#1d4a22] hover:bg-[#F5F3EB] lg:h-14 lg:px-8 lg:text-[1.05rem]">
-              {HERO.cta} <ArrowRight className="h-5 w-5" />
+          <div className="mt-3.5 flex flex-wrap gap-3 lg:mt-6">
+            <button onClick={() => scrollToId('shop')} className="btn h-10 bg-white px-5 text-xs font-bold text-[#1d4a22] hover:bg-[#F5F3EB] sm:text-sm lg:h-14 lg:px-8 lg:text-[1.05rem]">
+              {HERO.cta} <ArrowRight className="h-4 w-4 lg:h-5 lg:w-5" />
             </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4">
           {HOWTO.steps.map((s, i) => (
-            <div key={s.title} className="overflow-hidden rounded-[18px] border-2 border-[#dcbf72] bg-[#fdf6eb] shadow-[0_22px_44px_-22px_rgba(0,0,0,0.65)]">
-              <div className="flex items-center gap-1.5 px-2.5 pt-2.5 sm:px-3 sm:pt-3">
-                <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#14501b] text-[0.65rem] font-extrabold text-[#f3dc8f] sm:h-6 sm:w-6 sm:text-xs">{i + 1}</span>
-                <p className="truncate text-[0.65rem] font-extrabold uppercase text-[#173a22] sm:text-xs">{s.title}</p>
+            <div key={s.title} className="overflow-hidden rounded-[14px] border-2 border-[#dcbf72] bg-[#fdf6eb] shadow-[0_22px_44px_-22px_rgba(0,0,0,0.65)] lg:rounded-[18px]">
+              <div className="flex items-center gap-1 px-2 pt-1.5 sm:gap-1.5 sm:px-3 sm:pt-3">
+                <span className="grid h-4 w-4 shrink-0 place-items-center rounded-full bg-[#14501b] text-[0.6rem] font-extrabold text-[#f3dc8f] sm:h-6 sm:w-6 sm:text-xs">{i + 1}</span>
+                <p className="truncate text-[0.6rem] font-extrabold uppercase text-[#173a22] sm:text-xs">{s.title}</p>
               </div>
               <img
                 src={HOW_IMAGES[i]}
                 alt={`Step ${i + 1}: ${s.title}`}
                 decoding="async"
-                className="mt-1 aspect-[18/25] w-full object-contain object-bottom"
+                className="mt-1 aspect-[3/4] w-full object-contain object-bottom lg:aspect-[18/25]"
               />
             </div>
           ))}
@@ -347,7 +347,7 @@ export default function Hero() {
       className="relative overflow-hidden bg-[#173f1f] pt-16 text-white lg:min-h-[100svh] lg:pt-[4.5rem]"
     >
       <div
-        className="flex transition-transform duration-700 ease-out will-change-transform lg:min-h-[calc(100svh-4.5rem)]"
+        className="flex transition-transform duration-1000 ease-out will-change-transform lg:min-h-[calc(100svh-4.5rem)]"
         style={{ transform: `translateX(-${active * 100}%)` }}
       >
         <HeroSlideOne onHowTo={() => go(3)} onReady={() => setHeroLoaded(true)} />
@@ -373,7 +373,7 @@ export default function Hero() {
         <ChevronRight className="h-5 w-5" />
       </button>
 
-      <div className="absolute inset-x-0 bottom-4 z-20 flex items-center justify-center gap-2 px-4">
+      <div className="absolute inset-x-0 bottom-2.5 z-20 flex items-center justify-center gap-2 px-4 lg:bottom-4">
         {SLIDE_LABELS.map((label, i) => (
           <button
             key={label}

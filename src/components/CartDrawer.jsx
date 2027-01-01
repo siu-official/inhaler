@@ -1,14 +1,23 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, m } from 'framer-motion'
-import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react'
+import { Banknote, CreditCard, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react'
+import { useAuth } from '../store/useAuth'
 import { useCart } from '../store/useCart'
 import { CHECKOUT_URL, RAZORPAY, BRAND, formatPrice } from '../config/site'
 import { lockScroll, scrollToId } from '../lib/scroll'
 
 export default function CartDrawer() {
+  const { user, placeOrder, verifyPayment, failPayment } = useAuth()
   const { lines, total, count, setQty, remove, clear, open, setOpen } = useCart()
   const [note, setNote] = useState(false) // false | 'setup' | 'error' | 'paid'
+  const [errMsg, setErrMsg] = useState('')
+  const [lastOrderId, setLastOrderId] = useState('')
   const [busy, setBusy] = useState(false)
+  const [guestName, setGuestName] = useState('')
+  const [guestEmail, setGuestEmail] = useState('')
+  const [guestPhone, setGuestPhone] = useState('')
+  const [guestAddress, setGuestAddress] = useState('')
+  const [paymentMethod, setPaymentMethod] = useState('Cash on Delivery') // 'Cash on Delivery' | 'Razorpay'
 
   useEffect(() => {
     lockScroll(open)
@@ -22,40 +31,113 @@ export default function CartDrawer() {
   }, [open, setOpen])
 
   const checkout = async () => {
-    if (RAZORPAY.keyId) {
-      setBusy(true)
-      try {
-        await loadRazorpay()
-        const amount = total * 100 // paise
-        const items = lines.map((l) => ({ id: l.id, jars: l.product.jars, qty: l.qty, price: l.product.price }))
-        let order_id
-        if (RAZORPAY.orderEndpoint) {
-          const r = await fetch(RAZORPAY.orderEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amount, currency: 'INR', items }) })
-          if (!r.ok) throw new Error('order')
-          order_id = (await r.json()).id
+    setErrMsg('')
+    const customerEmail = (user?.email || guestEmail).trim()
+    const customerName = (user?.name || guestName || customerEmail.split('@')[0] || 'Customer').trim()
+    const phone = (user?.phone || guestPhone).trim()
+    const address = (user?.address || guestAddress).trim()
+
+    if (!customerEmail || !customerEmail.includes('@')) {
+      setErrMsg('Please enter a valid email address for your order.')
+      setNote('error')
+      return
+    }
+    if (!address) {
+      setErrMsg('Please enter your delivery address.')
+      setNote('error')
+      return
+    }
+
+    const idempotencyKey = `idem_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`
+    const orderItems = lines.map((l) => ({
+      id: l.id,
+      name: l.product.name,
+      variant: l.product.variant,
+      qty: l.qty,
+      price: l.product.price,
+    }))
+
+    if (paymentMethod === 'Razorpay') {
+      if (RAZORPAY.keyId) {
+        setBusy(true)
+        try {
+          await loadRazorpay()
+          const pendingOrder = await placeOrder({
+            items: orderItems,
+            total,
+            paymentMethod: 'Razorpay',
+            customerName,
+            customerEmail,
+            phone,
+            address,
+            idempotencyKey,
+          })
+          const rzp = new window.Razorpay({
+            key: RAZORPAY.keyId,
+            amount: total * 100,
+            currency: 'INR',
+            name: BRAND.name,
+            description: lines.map((l) => `${l.qty} × ${l.product.variant}`).join(', '),
+            order_id: pendingOrder.razorpayOrderId || undefined,
+            theme: { color: '#193D2D' },
+            handler: async (response) => {
+              const verified = await verifyPayment({
+                orderId: pendingOrder.id,
+                razorpayOrderId: response.razorpay_order_id || pendingOrder.razorpayOrderId,
+                razorpayPaymentId: response.razorpay_payment_id,
+                razorpaySignature: response.razorpay_signature,
+              })
+              if (!verified.ok) {
+                setNote('error')
+                return
+              }
+              setLastOrderId(pendingOrder.id)
+              clear()
+              setNote('paid')
+            },
+          })
+          rzp.on('payment.failed', async (resp) => {
+            await failPayment({ orderId: pendingOrder.id, reason: resp?.error?.description || 'Payment failed' })
+            setNote('error')
+          })
+          rzp.open()
+        } catch (err) {
+          setErrMsg(err?.message || '')
+          setNote('error')
+        } finally {
+          setBusy(false)
         }
-        const rzp = new window.Razorpay({
-          key: RAZORPAY.keyId,
-          amount,
-          currency: 'INR',
-          name: BRAND.name,
-          description: lines.map((l) => `${l.qty} × ${l.product.variant}`).join(', '),
-          order_id,
-          theme: { color: '#193D2D' },
-          handler: () => {
-            clear()
-            setNote('paid')
-          },
-        })
-        rzp.on('payment.failed', () => setNote('error'))
-        rzp.open()
-      } catch {
-        setNote('error')
-      } finally {
-        setBusy(false)
+      } else if (CHECKOUT_URL) {
+        window.location.href = CHECKOUT_URL
+      } else {
+        setErrMsg('Online payment is not configured yet. Please select Cash on Delivery.')
+        setNote('setup')
       }
-    } else if (CHECKOUT_URL) window.location.href = CHECKOUT_URL
-    else setNote('setup')
+      return
+    }
+
+    // Cash on Delivery
+    setBusy(true)
+    try {
+      const order = await placeOrder({
+        items: orderItems,
+        total,
+        paymentMethod: 'Cash on Delivery',
+        customerName,
+        customerEmail,
+        phone,
+        address,
+        idempotencyKey,
+      })
+      setLastOrderId(order.id)
+      clear()
+      setNote('paid')
+    } catch (err) {
+      setErrMsg(err?.message || 'Could not place order. Please try again.')
+      setNote('error')
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -97,7 +179,16 @@ export default function CartDrawer() {
               {lines.length === 0 && note === 'paid' ? (
                 <div className="flex h-full flex-col items-center justify-center text-center" role="status">
                   <p className="display text-4xl text-forest">Thank you!</p>
-                  <p className="mt-3 max-w-[18rem] text-sm text-ink/60">Your payment was received. You'll get a confirmation from Razorpay shortly.</p>
+                  <p className="mt-3 max-w-[18rem] text-sm text-ink/60">
+                    Order <strong>{lastOrderId}</strong> has been placed. Track it anytime from your dashboard.
+                  </p>
+                  <a
+                    href={user ? '#/dashboard' : '#/login'}
+                    onClick={() => setOpen(false)}
+                    className="btn btn-primary mt-6"
+                  >
+                    {user ? 'View in Dashboard' : 'Sign in to Track'}
+                  </a>
                 </div>
               ) : lines.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center">
@@ -159,11 +250,91 @@ export default function CartDrawer() {
                   <span className="font-serif text-2xl font-semibold text-forest">{formatPrice(total)}</span>
                 </div>
                 <p className="mt-1 text-xs text-ink/50">Shipping and taxes are calculated at checkout.</p>
-                <button onClick={checkout} disabled={busy} className="btn btn-primary mt-5 w-full disabled:opacity-60">
-                  {busy ? 'Opening secure checkout…' : 'Checkout'}
+                {(!user || !user.address) && (
+                  <div className="mt-3 space-y-2 rounded-2xl border border-forest/15 bg-white/70 p-3">
+                    {!user && (
+                      <div className="grid grid-cols-2 gap-2">
+                        <input
+                          type="text"
+                          value={guestName}
+                          onChange={(e) => setGuestName(e.target.value)}
+                          placeholder="Full name"
+                          className="rounded-lg border border-forest/20 bg-white px-3 py-2 text-xs outline-none focus:border-forest"
+                        />
+                        <input
+                          type="tel"
+                          value={guestPhone}
+                          onChange={(e) => setGuestPhone(e.target.value)}
+                          placeholder="Phone"
+                          className="rounded-lg border border-forest/20 bg-white px-3 py-2 text-xs outline-none focus:border-forest"
+                        />
+                        <input
+                          type="email"
+                          value={guestEmail}
+                          onChange={(e) => setGuestEmail(e.target.value)}
+                          placeholder="Email address *"
+                          className="col-span-2 rounded-lg border border-forest/20 bg-white px-3 py-2 text-xs outline-none focus:border-forest"
+                        />
+                      </div>
+                    )}
+                    <input
+                      type="text"
+                      value={guestAddress}
+                      onChange={(e) => setGuestAddress(e.target.value)}
+                      placeholder="Delivery address *"
+                      className="w-full rounded-lg border border-forest/20 bg-white px-3 py-2 text-xs outline-none focus:border-forest"
+                    />
+                  </div>
+                )}
+                {/* Payment Option */}
+                <div className="mt-3 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Payment method">
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={paymentMethod === 'Cash on Delivery'}
+                    onClick={() => {
+                      setPaymentMethod('Cash on Delivery')
+                      setNote(false)
+                    }}
+                    className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-bold transition-colors ${
+                      paymentMethod === 'Cash on Delivery'
+                        ? 'border-[#1f5a24] bg-[#1f5a24] text-white'
+                        : 'border-forest/20 bg-white/70 text-forest hover:border-forest'
+                    }`}
+                  >
+                    <Banknote className="h-3.5 w-3.5" /> Cash on Delivery
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={paymentMethod === 'Razorpay'}
+                    onClick={() => {
+                      setPaymentMethod('Razorpay')
+                      setNote(false)
+                    }}
+                    className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-bold transition-colors ${
+                      paymentMethod === 'Razorpay'
+                        ? 'border-[#1f5a24] bg-[#1f5a24] text-white'
+                        : 'border-forest/20 bg-white/70 text-forest hover:border-forest'
+                    }`}
+                  >
+                    <CreditCard className="h-3.5 w-3.5" /> Online Payment
+                  </button>
+                </div>
+
+                <button onClick={checkout} disabled={busy} className="btn btn-primary mt-4 w-full disabled:opacity-60">
+                  {busy
+                    ? 'Placing order…'
+                    : paymentMethod === 'Cash on Delivery'
+                      ? 'Place COD Order'
+                      : 'Pay Online'}
                 </button>
-                <p className="mt-3 text-center text-[0.7rem] text-ink/45">Payments are processed securely by Razorpay.</p>
-                <Note note={note} />
+                <p className="mt-3 text-center text-[0.7rem] text-ink/45">
+                  {paymentMethod === 'Cash on Delivery'
+                    ? 'Pay with cash or UPI when your order arrives.'
+                    : 'Online payments are processed securely by Razorpay.'}
+                </p>
+                <Note note={note} errMsg={errMsg} />
               </div>
             )}
           </m.aside>
@@ -205,10 +376,10 @@ const loadRazorpay = () =>
     document.body.appendChild(sc)
   })
 
-function Note({ note }) {
+function Note({ note, errMsg }) {
   const text = {
     setup: 'Online payment is being set up. Your bag is saved on this device — please check back soon to complete your order.',
-    error: "The payment didn't go through. Please try again, or contact us if money was deducted.",
+    error: errMsg || "The payment didn't go through. Please try again, or contact us if money was deducted.",
   }[note]
   return (
     <AnimatePresence>

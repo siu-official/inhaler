@@ -2,11 +2,13 @@ import { useEffect } from 'react'
 import { AnimatePresence, m } from 'framer-motion'
 import { X } from 'lucide-react'
 import { MENU } from '../config/site'
+import { useAuth } from '../store/useAuth'
 import { lockScroll, scrollToId } from '../lib/scroll'
 import ContactList from './ContactList'
 
 // Phone menu: a plain panel with sections, pages and contact details.
 export default function Menu({ open, onClose }) {
+  const { user } = useAuth()
   useEffect(() => {
     if (!open) return
     lockScroll(true)
@@ -56,6 +58,16 @@ export default function Menu({ open, onClose }) {
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a href={user ? '#/dashboard' : '#/login'} onClick={go(user ? 'dashboard' : 'login')} className={link}>
+                    {user ? 'My Dashboard' : 'Login / Register'}
+                  </a>
+                </li>
+                <li>
+                  <a href="#/admin" onClick={go('admin')} className={link}>
+                    Admin Console
+                  </a>
+                </li>
               </ul>
               <a href="#/shop" onClick={go('shop')} className="btn mt-6 h-12 w-full bg-[#f3dc8f] font-bold text-[#14501b]">
                 Shop now

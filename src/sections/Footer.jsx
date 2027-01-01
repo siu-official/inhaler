@@ -20,6 +20,9 @@ const COLS = [
       ["About us", "#/about"],
       ["Ingredients", "#film"],
       ["Contact us", "#/contact"],
+      ["Account login", "#/login"],
+      ["My dashboard", "#/dashboard"],
+      ["Admin console", "#/admin"],
     ],
   },
   {

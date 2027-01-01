@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Menu as MenuIcon, ShoppingBag } from 'lucide-react'
+import { Menu as MenuIcon, ShieldCheck, ShoppingBag, User } from 'lucide-react'
 import { NAV } from '../config/site'
+import { useAuth } from '../store/useAuth'
 import { useCart } from '../store/useCart'
 import { scrollToId } from '../lib/scroll'
 import { pageHref } from '../lib/router'
@@ -9,6 +10,7 @@ import Menu from './Menu'
 
 // Always-visible bar: logo, Home / Shop / About Us / Contact, Order now, bag. Menu button on phones.
 export default function Header({ page }) {
+  const { user } = useAuth()
   const { count, setOpen } = useCart()
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('')
@@ -59,6 +61,18 @@ export default function Header({ page }) {
             )}
           </nav>
           <div className="flex items-center gap-1.5">
+            <a
+              href={user ? (user.role === 'admin' ? '#/admin' : '#/dashboard') : '#/login'}
+              aria-label={user ? (user.role === 'admin' ? 'Admin Dashboard' : 'My Dashboard') : 'Login'}
+              className={`inline-flex h-10 w-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border text-[0.82rem] font-semibold transition-colors sm:w-auto sm:px-3.5 ${
+                page === 'login' || page === 'dashboard' || page === 'admin'
+                  ? 'border-[#1f5a24] bg-[#1f5a24]/10 text-[#14321c]'
+                  : 'border-[#14321c]/15 text-[#14321c] hover:bg-[#14321c]/5'
+              }`}
+            >
+              {user?.role === 'admin' ? <ShieldCheck className="h-4 w-4 text-[#1f5a24]" /> : <User className="h-4 w-4 text-[#1f5a24]" />}
+              <span className="hidden sm:inline">{user ? (user.role === 'admin' ? 'Admin' : user.name.split(' ')[0]) : 'Login'}</span>
+            </a>
             <a href="#/shop" onClick={go('shop')} className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-[#1f5a24] px-3.5 text-[0.82rem] font-bold text-white hover:bg-[#2a6e2f] sm:px-4 sm:text-sm">
               Order now
             </a>

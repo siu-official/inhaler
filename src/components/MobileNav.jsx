@@ -1,13 +1,26 @@
-import { Home, Store } from 'lucide-react'
+import { Home, ShieldCheck, Store, User } from 'lucide-react'
+import { useAuth } from '../store/useAuth'
 import { useCart } from '../store/useCart'
 import { scrollToId } from '../lib/scroll'
 
-// Two-tab bar for phones: Home and Shop (the two pages).
+// Bottom tab bar for phones: Home, Shop, and Account/Login.
 export default function MobileNav({ page }) {
+  const { user } = useAuth()
   const { open } = useCart()
+  const accountId = user ? (user.role === 'admin' ? 'admin' : 'dashboard') : 'login'
+  const accountLabel = user ? (user.role === 'admin' ? 'Admin' : 'Account') : 'Login'
+  const AccountIcon = user?.role === 'admin' ? ShieldCheck : User
+
   const tabs = [
-    { id: 'home', label: 'Home', icon: Home, on: page === 'home' },
-    { id: 'shop', label: 'Shop', icon: Store, on: page === 'shop' },
+    { id: 'home', href: '#home', label: 'Home', icon: Home, on: page === 'home' },
+    { id: 'shop', href: '#/shop', label: 'Shop', icon: Store, on: page === 'shop' },
+    {
+      id: accountId,
+      href: `#/${accountId}`,
+      label: accountLabel,
+      icon: AccountIcon,
+      on: page === 'login' || page === 'dashboard' || page === 'admin',
+    },
   ]
   return (
     <nav
@@ -15,11 +28,11 @@ export default function MobileNav({ page }) {
       className={`fixed inset-x-0 bottom-0 z-[60] border-t border-[#14321c]/10 bg-[#FBF8EF] shadow-[0_-6px_20px_-12px_rgba(20,50,28,0.35)] lg:hidden ${open ? 'hidden' : ''}`}
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
-      <ul className="grid grid-cols-2">
-        {tabs.map(({ id, label, icon: I, on }) => (
+      <ul className="grid grid-cols-3">
+        {tabs.map(({ id, href, label, icon: I, on }) => (
           <li key={id}>
             <a
-              href={id === 'shop' ? '#/shop' : '#home'}
+              href={href}
               onClick={(e) => {
                 e.preventDefault()
                 scrollToId(id)
