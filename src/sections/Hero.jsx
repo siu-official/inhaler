@@ -58,7 +58,6 @@ function HeroSlideOne({ onHowTo, onReady }) {
         </p>
 
         <div className="relative my-1.5 w-[7.5rem] sm:w-[9rem]">
-          <div className="absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(255,240,170,0.48),transparent_68%)]" />
           <img
             src={PRODUCTS[0].image}
             alt="INHALE Veda Herbal Inhaler jar"
@@ -144,7 +143,6 @@ function ProductSlide() {
 
         <div className="order-1 flex flex-col items-center justify-center lg:order-2">
           <div className="relative mx-auto w-[min(50vw,12.5rem)] sm:w-[14rem] lg:w-[22rem]">
-            <div className="absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(255,240,170,0.42),transparent_65%)]" />
             <img
               src={PRODUCTS[0].image}
               alt="INHALE herbal inhaler jar"

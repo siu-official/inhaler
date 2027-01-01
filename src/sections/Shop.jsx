@@ -13,7 +13,6 @@ const BEST = PACKS.reduce((a, b) => (b.perJar < a.perJar ? b : a))
 function Stage({ n, image }) {
   return (
     <div className="relative mx-auto aspect-[5/4] w-full max-w-[17rem] sm:max-w-[30rem]">
-      <div className="absolute inset-[10%] rounded-full bg-[radial-gradient(circle,rgba(255,240,170,0.45),transparent_62%)]" />
       <div className="absolute bottom-[4%] left-1/2 w-[90%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(60%_60%_at_50%_40%,#c99a63,#8a5a32_70%,#5a3a1e)] shadow-[0_26px_36px_-14px_rgba(0,0,0,0.65)]" style={{ aspectRatio: '5 / 1' }} />
       <div key={n} className="pop absolute inset-x-0 bottom-[11%] top-[4%]">
         {Array.from({ length: n }, (_, i) => {
